@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.C.A.M. - Security Code Access Module</title>
+    <!-- Multi-font setup for FAM look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fam-theme">
+
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <header>
+            <div class="mission-header">
+                <span class="mission-tag">MISSION CONTROL // HELIOS-AS&T</span>
+                <h1>MODULO S.C.A.M.</h1>
+                <p>GENERATE ENCRYPTED SECURITY CLEARANCE CODE</p>
+            </div>
+        </header>
+
+        <main class="generator-card">
+            <div class="console-label">ENCRYPTION STATUS: ACTIVE</div>
+            
+            <!-- Área onde a senha gerada aparece -->
+            <div class="password-display">
+                <input type="text" id="password-output" readonly placeholder="AWAITING INPUT...">
+                <button id="copy-btn" title="EXTRACT CODE">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                </button>
+            </div>
+
+            <!-- Indicador de força da senha -->
+            <div class="strength-meter">
+                <div class="meter-label">TELEMETRY: ENTROPY LEVEL</div>
+                <div class="meter-container">
+                    <div id="strength-bar"></div>
+                </div>
+                <span id="strength-text">SIGNAL: -</span>
+            </div>
+
+            <!-- Controles de configuração -->
+            <div class="settings">
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <span>CODE LENGTH</span>
+                        <span id="length-value" class="tech-value">12</span>
+                    </div>
+                    <input type="range" id="length-slider" min="4" max="32" value="12">
+                </div>
+
+                <div class="options-grid">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">UPPERCASE (A-Z)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">LOWERCASE (a-z)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">NUMERICS (0-9)</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="symbols">
+                        <label for="symbols">SYMBOLS (!@#$)</label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="primary-button">
+                GENERATE MISSION CLEARANCE
+            </button>
+            
+            <div class="mission-footer">
+                <span class="status-blink"></span>
+                SYSTEM STABLE // HI BOB
+            </div>
+        </main>
+
+        <!-- Mensagem de feedback (Toast) -->
+        <div id="toast" class="toast">CODE SUCCESSFULLY EXTRACTED TO BUFFER</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
